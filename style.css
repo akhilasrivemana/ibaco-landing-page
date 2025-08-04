@@ -1,0 +1,191 @@
+:root {
+  --choco: #4cd8dd;
+  --vanilla: #fff8e1;
+  --mint: #c8e6c9;
+  --accent: #d84315;
+  --text: #333;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: var(--vanilla);
+  color: var(--text);
+  scroll-behavior: smooth;
+}
+
+header {
+  background-color: var(--vanilla);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: var(--choco);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a {
+  text-decoration: none;
+  color: var(--text);
+  font-weight: 500;
+}
+
+nav a:hover {
+  color: var(--accent);
+}
+
+.hero {
+  background: url("images/ice_cream.jpg") center/cover no-repeat;
+  color: white;
+  text-align: center;
+  display: grid;
+  place-items: center;
+  height: 90vh;
+  padding: 2rem;
+  position: relative;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.hero-text {
+  position: relative;
+  z-index: 1;
+  max-width: 600px;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+}
+
+.cta-button {
+  background: var(--mint);
+  color: var(--choco);
+  padding: 0.8rem 1.5rem;
+  border-radius: 25px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+.cta-button:hover {
+  background: var(--accent);
+  color: white;
+}
+
+.section {
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.section h2 {
+  color: var(--choco);
+  margin-bottom: 1rem;
+}
+
+.section p, .section ul {
+  font-size: 1.1rem;
+  max-width: 600px;
+  margin: auto;
+  line-height: 1.7;
+}
+
+.flavors {
+  list-style: none;
+  padding: 0;
+  margin-top: 1rem;
+}
+
+.flavors li {
+  margin: 0.5rem 0;
+}
+
+footer {
+  background: var(--vanilla);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  flex-wrap: wrap;
+  font-size: 0.9rem;
+  color: var(--text);
+}
+
+footer .socials a {
+  margin-left: 1rem;
+  text-decoration: none;
+  color: var(--choco);
+}
+
+footer .socials a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2rem;
+  }
+
+  .hero p {
+    font-size: 1rem;
+  }
+
+  footer {
+    flex-direction: column;
+    text-align: center;
+    gap: 1rem;
+  }
+}
+.section:target {
+  animation: highlight 1.2s ease-in-out;
+}
+
+@keyframes highlight {
+  0% {
+    box-shadow: 0 0 0px 0px var(--accent);
+    background-color: inherit;
+  }
+  50% {
+    box-shadow: 0 0 25px 5px var(--accent);
+    background-color: #fff4e6;
+  }
+  100% {
+    box-shadow: 0 0 0px 0px transparent;
+    background-color: inherit;
+  }
+}
+
